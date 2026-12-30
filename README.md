@@ -7,7 +7,7 @@
 
 <h3 align="center">nio-core</h3>
 
-<p align="center">Core C++ libraries: common building blocks</p>
+<p align="center">Logging, OS wrappers and command line parsing</p>
 
 <p align="center">
   <img alt="C++23" src="https://img.shields.io/badge/C%2B%2B-23-A3A3A3">
