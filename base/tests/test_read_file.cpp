@@ -2,12 +2,11 @@
 #include <fstream>
 #include <string>
 
-#include <unistd.h>
-
 #include <gtest/gtest.h>
 
 #include "nio/core/error.hpp"
 #include "nio/core/system/read_file.hpp"
+#include "utils/process_id.hpp"
 
 using namespace nio;
 
@@ -17,7 +16,7 @@ namespace
 struct temp_file
 {
     explicit temp_file(const std::string& content)
-        : path(std::filesystem::temp_directory_path() / ("nio_read_file_" + std::to_string(::getpid())))
+        : path(std::filesystem::temp_directory_path() / ("nio_read_file_" + std::to_string(utils::process_id())))
     {
         std::ofstream(path, std::ios::binary) << content;
     }
