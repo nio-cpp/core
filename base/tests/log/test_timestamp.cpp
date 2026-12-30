@@ -9,14 +9,13 @@
 #include <thread>
 #include <vector>
 
-#include <unistd.h>
-
 #include <gtest/gtest.h>
 
 #include "jthread.hpp"
 #include "nio/core/log/backend.hpp"
 #include "nio/core/log/common.hpp"
 #include "nio/core/log/config.hpp"
+#include "utils/process_id.hpp"
 
 namespace
 {
@@ -227,14 +226,14 @@ TEST(SyslogPacket, Layout)
     const std::time_t t = system_clock::to_time_t(base);
     std::string ts;
     nio::core::log::internal::append_syslog_ts(ts, t);
-    EXPECT_EQ(nio::core::log::internal::syslog_packet(14, t, "svc", "hello"), std::format("<14>{} svc[{}]: hello", ts, ::getpid()));
+    EXPECT_EQ(nio::core::log::internal::syslog_packet(14, t, "svc", "hello"), std::format("<14>{} svc[{}]: hello", ts, utils::process_id()));
 }
 #endif
 
 TEST(UniteFile, LinesOfThreadsAreWhole)
 {
     // the unite file is opened once per process: the only test that writes to it
-    const auto path = std::filesystem::temp_directory_path() / std::format("nio-log-test-{}.log", ::getpid());
+    const auto path = std::filesystem::temp_directory_path() / std::format("nio-log-test-{}.log", utils::process_id());
     std::filesystem::remove(path);
     nio::core::log::set_unite_file_path(path.string());
 

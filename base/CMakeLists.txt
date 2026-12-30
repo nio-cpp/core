@@ -52,6 +52,10 @@ add_library(nio::core::base ALIAS nio-core)
 target_include_directories(nio-core PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 target_link_libraries(nio-core PUBLIC anyany::anyanylib pfr::pfr-non-boost)
 target_compile_options(nio-core PRIVATE -Wall -Wextra -Werror)
+# The CRT headers of Windows mark getenv, fopen and the like as deprecated, which -Werror turns into errors
+if(WIN32)
+    target_compile_definitions(nio-core PRIVATE _CRT_SECURE_NO_WARNINGS)
+endif()
 set_target_properties(nio-core PROPERTIES
     OUTPUT_NAME nio-core
     VERSION 1.0.0
