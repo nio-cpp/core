@@ -1,0 +1,5 @@
+add_executable(nio-cli-tests test_cli_log.cpp ${CMAKE_CURRENT_LIST_DIR}/../../base/tests/main.cpp)
+target_link_libraries(nio-cli-tests PUBLIC nio-cli GTest::gtest)
+set_target_properties(nio-cli-tests PROPERTIES CXX_STANDARD 23 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS OFF)
+add_test(NAME nio-cli-tests COMMAND nio-cli-tests)
+set_tests_properties(nio-cli-tests PROPERTIES TIMEOUT 300)
